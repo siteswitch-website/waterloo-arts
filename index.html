@@ -1661,7 +1661,7 @@ const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.page:not([data-page=home]) .rv,.page:not([data-page=home]) .rvh').forEach(el=>io3.observe(el));
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const pg=pages.find(p=>p.dataset.page===h);const el=h&&!pg&&document.getElementById(h);
  const t=pg||(el&&el.closest('.page'))||pages[0];pages.forEach(p=>p.hidden=p!==t);
- const h1=t.querySelector('.ph1');document.title=(h1?h1.textContent.replace(/\s+/g,' ').trim()+' · ':'')+base+' · Redesign concept';
+ const h1=t.querySelector('.ph1');document.title=(h1?h1.textContent.replace(/\s+/g,' ').trim()+' · ':'')+base;
  document.querySelectorAll('.ovg a').forEach(a=>a.getAttribute('href')==='#'+t.dataset.page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(pg||!h||h==='top')scrollTo({top:0,behavior:'instant'});else if(el)requestAnimationFrame(()=>el.scrollIntoView());
  t.querySelectorAll('.phd .rvh,.phd .rv').forEach((x,i)=>setTimeout(()=>x.classList.add('in'),150+i*80));dispatchEvent(new Event('scroll'))};
